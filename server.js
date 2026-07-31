@@ -51,11 +51,13 @@ app.delete('/users/:id',(req,res) => {
     users.splice(indice,1)
     res.status(200).json({Resultado: "Usuarios removido"})
 
-    if(index === -1){
+    if(indice === -1){
         res.status(400).json({Resultado: "Usuarios não encontrado!"})
     }
 })
-app.put('users/:id',(req,res) => {
+
+
+app.patch('/users/:id',(req,res) => {
     const id = Number(req.params.id)
     const {nome,telefone,email} = req.body
     const indice = users.findIndex(a => a.id === id)
@@ -64,12 +66,12 @@ app.put('users/:id',(req,res) => {
         return res.status(400).json({Resultado: "Usuarios não encontrado!"})
     }    
 
-users[indice] = {
-    id:id,
-    nome: nome,
-    telefone :telefone,
-    email :email
-}
+    users[indice] = {
+        id:id,
+        nome: nome,
+        telefone :telefone,
+        email :email
+    }
 
     return res.status(200).json({
         resultado:"Usuários atualizado com Sucesso!!!",
